@@ -1,5 +1,5 @@
 adafruit-circuitpython-led-animation >= 2.9.0
-adafruit-circuitpython-neopixel >= 6.3.11
+adafruit-circuitpython-neopixel >= 6.4.2
 adafruit-circuitpython-pixel-framebuf >= 1.1.13
 aio-pika >= 9.0.0
 python-dotenv >= 1.0.0
