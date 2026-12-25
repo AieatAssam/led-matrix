@@ -5,6 +5,8 @@ Can be used with first generation Raspberry Pi Zero W and later.
 Networking is required since the system is designed to be operated remotely via RabbitMQ (AMQP) commands.
 
 ## Installation
+Python 3.11 or later is required (Raspberry Pi OS Bookworm or newer).
+
 Clone the repository and run the following commands to create a virtual environment (venv) in _venv_ directory, activate it and install dependencies
 ```shell
 python -m venv venv
@@ -12,6 +14,8 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 in the repository root. This will pull and install all the required packages, including Adafruit support for WS2812B LEDs via NeoPixel libraries.
+
+On Raspberry Pi 5, also run `pip install Adafruit-Blinka-Raspberry-Pi5-Neopixel`, since that board uses a different NeoPixel backend.
 
 By default the system is designed to operate on pin D18. This can be changed in the _main.py_ file if needed. If using D18, ensure that audio support on Pi is disabled by editing file in `/boot/firmware/cmdline.txt` and changing `dtparam=audio=on` to `dtparam=audio=off` and then rebooting.
 If using different pixel size from default 16x16 matrix, edit corresponding definitions in the source code.
