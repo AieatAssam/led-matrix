@@ -56,7 +56,8 @@ class QueueCommandConsumer(aiomisc.Service):
             await channel.set_qos(prefetch_count=10)
 
             # Declaring queue
-            queue = await channel.declare_queue(self._queue, auto_delete=True)
+            # RabbitMQ 4 rejects shared queues that are not durable
+            queue = await channel.declare_queue(self._queue, durable=True, auto_delete=True)
             exchange = await channel.declare_exchange(self._exchange)
             await queue.bind(exchange, self._routing_key)
             await queue.consume(self.process_message)
